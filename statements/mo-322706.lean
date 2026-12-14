@@ -32,13 +32,19 @@ Reading choices, where the source leaves something implicit:
   identity of `⋆` (whose naturality square is always a pullback). So `ᾱ` is Cartesian exactly
   when the naturality squares of `α` and the squares over the arrows `⋆ → a` are pullbacks; the
   first part is the hypothesis, so the conclusion is the second part.
-* "For every functor `F : C → D`": the target category `D` ranges over the categories of two
-  arbitrary universe levels, which are universe parameters of the theorem.
+* "For every functor `F : C → D`": the target category `D` ranges over the categories with objects
+  in `Type (max (v + 1) u')` and morphisms in `Type (max v v')`, where `v'` and `u'` are two arbitrary
+  universe levels that are universe parameters of the theorem and `v` is the level of the morphisms
+  of `C`. So `D` may be arbitrarily large, but is never smaller than `(Type v)ᵒᵖ`, the target of the
+  functors `X ↦ (X ⟶ Z)`.
 
 Status (not part of the statement): no answer was posted. A comment gives a counterexample
 (the discrete category on two objects) to an earlier version of the question that did not
 require the limit cones to be absolute, after which the author restricted the question to
 absolute limit cones.
+Remark on the levels (not part of the statement): if `D` ranges over the categories of two
+unrestricted universe levels, the hypothesis is too weak at small levels; for `C = Type` and
+`v' = u' = 0` that form of the statement is false.
 
 Not stated here: the ∞-categorical version, and the special case `K = Δ` that the author is
 mostly concerned about.
@@ -65,7 +71,8 @@ theorem main :
     ∀ (C : Type u) [Category.{v} C] [HasLimitsOfSize.{w, w} C]
       (K : Type w) [SmallCategory K] (f g : K ⥤ C) (α : f ⟶ g)
       (cf : Cone f) (cg : Cone g) (_hf : IsLimit cf) (hg : IsLimit cg),
-      IsAbsoluteLimit.{w, v, u, v', u'} cf → IsAbsoluteLimit.{w, v, u, v', u'} cg →
+      IsAbsoluteLimit.{w, v, u, max v v', max (v + 1) u'} cf →
+      IsAbsoluteLimit.{w, v, u, max v v', max (v + 1) u'} cg →
       IsCartesian α →
       ∀ a : K, IsPullback (cf.π.app a) (hg.lift ((Cones.postcompose α).obj cf))
         (α.app a) (cg.π.app a) := by
