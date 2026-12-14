@@ -21,10 +21,11 @@ def permutations : List ℕ → List (List ℕ)
   | [] => [[]]
   | h :: t => (permutations t).flatMap (insertEverywhere h)
 
-/-- Count ordered pairs of permutations as prescribed
-in the conjecture, whose written alphabet is {0,1,...,base}. -/
+/-- Count ordered pairs of permutations as prescribed in the conjecture.
+The alphabet is the set of base-`base` digits {0,1,...,base-1}, as in the entry's
+base-4 example {0,1,2,3}. (The entry's name prints {0,1,...,n}; base n has no digit n.) -/
 def pairCount (base : ℕ) : ℕ :=
-  let vals := (permutations (List.range (base + 1))).map (value base)
+  let vals := (permutations (List.range base)).map (value base)
   let p := base - 1
   (vals.flatMap fun x => vals.filter fun y =>
     numerator p * x == denominator p * y).length
